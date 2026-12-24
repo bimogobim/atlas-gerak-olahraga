@@ -14,9 +14,9 @@ Situs ini statis dan tidak perlu proses build. Jalankan server lokal dari folder
 python3 -m http.server 8000
 ```
 
-Lalu buka `http://localhost:8000`. Koneksi internet diperlukan untuk memuat three.js dan huruf IBM Plex Sans.
+Lalu buka `http://localhost:8000`. Koneksi internet diperlukan untuk memuat three.js dan huruf Archivo dan IBM Plex Mono.
 
-*Static site, no build step. An internet connection is needed for three.js and the IBM Plex Sans font.*
+*Static site, no build step. An internet connection is needed for three.js and the Archivo and IBM Plex Mono fonts.*
 
 ## GitHub Pages
 
