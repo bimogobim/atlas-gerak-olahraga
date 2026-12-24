@@ -1,4 +1,6 @@
-# Atlas Gerak Olahraga
+# PEAKS+ Kinesis
+
+**Atlas anatomi, biomekanika, dan fisiologi olahraga**
 
 Modul kuliah interaktif dwibahasa (Indonesia dan Inggris) tentang anatomi, biomekanika, dan fisiologi olahraga.
 
