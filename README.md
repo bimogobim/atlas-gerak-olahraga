@@ -32,6 +32,7 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 | `motion.js` | Gerak sendi dan latihan beranimasi |
 | `train.js` | Jenis latihan, dosis, latihan tambahan |
 | `biomech.js` | Model biomekanika interaktif |
+| `asses.js` | Asesmen: tes fisik, reliabilitas, profil atlet, ujian praktik |
 | `lecture.js` | Capaian pembelajaran, diskusi, praktikum |
 | `atlas3d.js` | Penampil atlas 3D |
 | `rig3d.js` | Kerangka 3D yang bergerak |
