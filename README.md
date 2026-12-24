@@ -34,6 +34,7 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 | `biomech.js` | Model biomekanika interaktif |
 | `asses.js` | Asesmen: tes fisik, reliabilitas, profil atlet, ujian praktik |
 | `rapor.js` | Rapor atlet: jaring laba-laba dan ekspor Excel |
+| `protokol.js`, `tes/` | Protokol tes bergambar; gambar dirender dari model atlas (CC BY-SA 2.1 JP) |
 | `lib/` | ExcelJS 4.4.0 dan JSZip 3.10.2 (MIT) |
 | `kamera.js` | Live tracking: pengukur sudut sendi dari kamera, video, atau foto |
 | `pose/` | MediaPipe Pose 0.5.1675469404 (Google, Apache 2.0) |
