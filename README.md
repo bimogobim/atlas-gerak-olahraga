@@ -1,0 +1,43 @@
+# Atlas Gerak Olahraga
+
+Modul kuliah interaktif dwibahasa (Indonesia dan Inggris) tentang anatomi, biomekanika, dan fisiologi olahraga.
+
+*Bilingual (Indonesian and English) interactive course module on sport anatomy, biomechanics, and exercise physiology.*
+
+## Menjalankan / Running
+
+Situs ini statis dan tidak perlu proses build. Jalankan server lokal dari folder ini:
+
+```
+python3 -m http.server 8000
+```
+
+Lalu buka `http://localhost:8000`. Koneksi internet diperlukan untuk memuat three.js dan huruf IBM Plex Sans.
+
+*Static site, no build step. An internet connection is needed for three.js and the IBM Plex Sans font.*
+
+## GitHub Pages
+
+Settings > Pages > Deploy from a branch > `main` / `(root)`.
+
+## Berkas / Files
+
+| Berkas | Isi |
+| --- | --- |
+| `index.html` | Struktur halaman dan gaya |
+| `app.js` | Navigasi, atlas, kuis, kartu istilah, mode kuliah |
+| `data.js` | Otot, tabel, rujukan, kartu, soal kuis |
+| `motion.js` | Gerak sendi dan latihan beranimasi |
+| `train.js` | Jenis latihan, dosis, latihan tambahan |
+| `biomech.js` | Model biomekanika interaktif |
+| `lecture.js` | Capaian pembelajaran, diskusi, praktikum |
+| `atlas3d.js` | Penampil atlas 3D |
+| `rig3d.js` | Kerangka 3D yang bergerak |
+| `body.js` | Data model tubuh 3D |
+| `poster.webp` | Gambar beranda sebelum model 3D dimuat |
+
+## Atribusi / Attribution
+
+Model 3D (`body.js`, `poster.webp`) diolah dari [BodyParts3D](https://lifesciencedb.jp/bp3d/), © The Database Center for Life Science, lisensi [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). Model telah disederhanakan dan diwarnai. Atribusi ini harus tetap ada, dan turunan dari model harus memakai lisensi yang sama.
+
+*3D model adapted (simplified and coloured) from BodyParts3D. Keep this attribution; adaptations of the model must carry the same licence.*
