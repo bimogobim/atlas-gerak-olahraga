@@ -20,11 +20,11 @@ for(const k of order)$(k).innerHTML=`<caption class="in"><b>${b(`Tabel ${++nt}.`
 document.querySelectorAll('svg[id]').forEach(x=>{const c=CAPT[x.id];if(!c||T[x.id])return;const at=x.parentElement.classList.contains('scroll')?x.parentElement:x;at.insertAdjacentHTML('afterend',`<p class="cap in"><b>${b(`Gambar ${++nf+1}.`,`Figure ${nf+1}.`)}</b> ${B(c)}</p>`)});
 document.querySelectorAll('.qn').forEach((x,i)=>x.textContent=`(${i+1})`);
 document.querySelectorAll('section.band').forEach((x,i)=>{if(x.id==='beranda'||x.id==='atlas')return;const m=META[x.id];if(!m)return;x.querySelector('h2').insertAdjacentHTML('afterend',`<div class="lo"><b class="in">${b('Capaian pembelajaran','Learning outcome')}</b><div>${B(m[0])}</div></div>`);x.insertAdjacentHTML('beforeend',`<div class="dq"><h3>${b('Pertanyaan diskusi','Discussion questions')}</h3><ol>${m[1].map(y=>`<li>${B(y)}</li>`).join('')}</ol></div>`)});
-$('cset').before(document.querySelector('#kamera .lo'));$('further').textContent=FURTHER;
+$('cset').before(document.querySelector('#kamera .lo'));$('further').className+=' in';$('further').innerHTML=FURTHER.replace('Bacaan lanjutan / Further reading',b('Bacaan lanjutan','Further reading'));
 $('levers').innerHTML=LEV.map(x=>`<li>${B(x)}</li>`).join('');$('steps').innerHTML=STEPS.map(x=>`<li>${B(x)}</li>`).join('');
 $('dose').innerHTML=DOSE.map(x=>`<div><div class="num">${x[0]}</div>${b(x[1],x[2])}</div>`).join('');
 $('cases').innerHTML=CASES.map(c=>`<article><h3>${B(c[0])}</h3><div class="bi">${B(c[1])}</div><details><summary class="in">${b('Buka pembahasan','Open discussion')}</summary><div class="bi">${B(c[2])}</div></details></article>`).join('');
-$('refs').innerHTML=REFS.map(r=>`<li>${r[1]?`<a href="${r[1]}">${r[0]}</a>`:r[0]}</li>`).join('');
+$('refs').innerHTML=REFS.map(r=>[r[0].replace(/\{(.+?)\|(.+?)\}/g,(_,i,e)=>b(i,e)),r[1]]).map(r=>`<li class="in">${r[1]?`<a href="${r[1]}">${r[0]}</a>`:r[0]}</li>`).join('');
 $('flow').innerHTML=[["Istirahat: sekitar 5 L/menit","Rest: about 5 L/min",20],["Olahraga maksimal: sekitar 25 L/menit","Maximal exercise: about 25 L/min",84]].map(f=>`<div class="in">${b(f[0],f[1])}</div><div class="bar"><i class="in" style="width:${f[2]}%;background:#b3261e">${f[2]}%${f[2]>50?' '+b('otot rangka','skeletal muscle'):''}</i><i class="in" style="width:${100-f[2]}%;background:#2a5ea8">${100-f[2]}%${f[2]<50?' '+b('organ lain','other organs'):''}</i></div>`).join('')+`<p class="sm in">${b('Merah: otot rangka. Biru: organ lain. Nilai khas buku teks.','Red: skeletal muscle. Blue: other organs. Typical textbook values.')}</p>`;
 
 // Atlas: otot dan sendi
@@ -143,11 +143,14 @@ const rm=()=>{const w=val('rmw'),r=val('rmr');if(!(w>0&&r>=1&&r<=20)){$('rmo').i
 ['rmw','rmr'].forEach(i=>$(i).oninput=rm);
 
 // Bahasa
+// Label aksesibilitas ditulis 'Indonesia / English'; tampilkan hanya bahasa yang dipilih
+const AL=['aria-label','alt','title','placeholder'],al1=e=>{for(const a of AL){const v=e.getAttribute(a);if(!v)continue;const m=/^(.+?) \/ (.+)$/.exec(v);if(m)e['_'+a]=[v,m[1],m[2]];const p=e['_'+a];if(p&&p.includes(v)){const x=p[R.dataset.l==='en'?2:R.dataset.l==='id'?1:0];if(x!==v)e.setAttribute(a,x)}}},alAll=()=>document.querySelectorAll('[aria-label],[alt],[title],[placeholder]').forEach(al1);
+new MutationObserver(l=>l.forEach(m=>m.type==='attributes'?al1(m.target):m.addedNodes.forEach(n=>{if(n.nodeType===1){al1(n);n.querySelectorAll('[aria-label],[alt],[title],[placeholder]').forEach(al1)}}))).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:AL});
 const labA=LAB({$,b,N,R,stat}),labB=LAB2({$,b,N,R,stat}),labs=()=>{labA();labB()};
 const asm=ASSES({$,b,B,N,R,stat,load,save,goto3:k=>{if(game)stop();mode='j';jt=Object.keys(JOINTS).find(j=>JOINTS[j][4].includes(k));mvId=k;exId=null;tab='mv';ph=0;opts();drawM();ctl();to('atlas')}});
 const kam=KAMERA({$,b,B,N,R,stat,romSet:asm.romSet}),rap=RAPOR({$,b,B,N,R,asm});window.RAPT=rap;const prot=PROTO({$,B,b,R});window.KAMT=kam._t;
-const lang=l=>{R.dataset.l=l;R.lang=l==='en'?'en':'id';save('bahasa',l);document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lang===l));opts();drawM();sarc();en();labs();fick();hr();sw();card();typeCard();rm();homeP();asm.lang();prot.draw();kam.lang();rap.draw()};
-$('lg').onclick=$('mnu').onclick=e=>{const l=e.target.dataset.lang;if(l){lang(l);side()}else if(e.target.closest('[data-lec]')){menu(false);lec(true)}else if(e.target.closest('a'))menu(false)};
+const lang=l=>{R.dataset.l=l;R.lang=l==='en'?'en':'id';save('bahasa',l);document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lang===l));opts();drawM();sarc();en();labs();fick();hr();sw();card();typeCard();rm();homeP();asm.lang();prot.draw();kam.lang();rap.draw();alAll()};
+$('lg').onclick=$('mnu').onclick=e=>{const l=e.target.dataset.lang;if(l){lang(l);side();menu(!$('mnu').hidden)}else if(e.target.closest('[data-lec]')){menu(false);lec(true)}else if(e.target.closest('a'))menu(false)};
 const menu=on=>{$('mnu').hidden=!on;$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?(R.dataset.l==='en'?'Close':'Tutup'):'Menu';R.classList.toggle('menu',on)};
 $('mb').onclick=()=>menu($('mnu').hidden);matchMedia('(min-width:1251px)').onchange=()=>menu(false);
 $('nav').onclick=e=>{if(e.target.closest('a')){$('nav').classList.add('shut');document.activeElement.blur()}};$('nav').onmouseleave=$('nav').onfocusin=()=>$('nav').classList.remove('shut');

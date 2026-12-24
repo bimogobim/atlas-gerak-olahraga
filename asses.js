@@ -3,7 +3,7 @@ const ASREF={};
 (()=>{
  const add=(k,t,u)=>{REFS.push(u?[t,u]:[t]);ASREF[k]=`[${REFS.length}]`};
  add('acsm',"Riebe D, Franklin BA, Thompson PD, et al. Updating ACSM's recommendations for exercise preparticipation health screening. Med Sci Sports Exerc, 2015;47(11):2473-2479.","https://digitalcommons.uri.edu/kinesiology_facpubs/180");
- add('parq',"Warburton D, Jamnik V, Bredin S, Gledhill N. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+), versi / version 2023. Health Fit J Can.","https://hfjc.library.ubc.ca/index.php/HFJC/article/view/839");
+ add('parq',"Warburton D, Jamnik V, Bredin S, Gledhill N. The Physical Activity Readiness Questionnaire for Everyone (PAR-Q+), {versi|version} 2023. Health Fit J Can.","https://hfjc.library.ubc.ca/index.php/HFJC/article/view/839");
  add('imtp',"Comfort P, Dos'Santos T, Beckham GK, Stone MH, Guppy SN, Haff GG. Standardization and methodological considerations for the isometric midthigh pull. Strength Cond J, 2019;41(2):57-79.","https://doi.org/10.1519/SSC.0000000000000433");
  add('cmj',"Claudino JG, et al. The countermovement jump to monitor neuromuscular status: a meta-analysis. J Sci Med Sport, 2017;20(4):397-402.","https://doi.org/10.1016/j.jsams.2016.08.011");
  add('spr',"Haugen T, Buchheit M. Sprint running performance monitoring: methodological and practical considerations. Sports Med, 2016;46(5).","https://doi.org/10.1007/s40279-015-0446-0");
