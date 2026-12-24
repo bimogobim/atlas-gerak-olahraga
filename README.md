@@ -34,6 +34,7 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 | `atlas3d.js` | Penampil atlas 3D |
 | `rig3d.js` | Kerangka 3D yang bergerak |
 | `body.js` | Data model tubuh 3D |
+| `peaks-logo.png`, `icon.png` | Logo PEAKS+ |
 | `poster.webp` | Gambar beranda sebelum model 3D dimuat |
 
 ## Atribusi / Attribution
