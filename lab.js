@@ -129,4 +129,4 @@ $('jgo').onclick=()=>{jp=!jp;btn();if(jp){lt=performance.now();requestAnimationF
 const outs=()=>document.querySelectorAll('.lab input[type=range]').forEach(x=>{const o=x.closest('label')?.querySelector('output');if(o)o.textContent=N(+x.value,(x.step.split('.')[1]||'').length)+(x.dataset.u||'')});
 const bind=(l,f)=>l.forEach(i=>$(i).addEventListener('input',()=>{outs();f()}));bind(['lang','lload'],()=>elbow());bind(['sflex','sshin','sbar','smass'],()=>squat());bind(['pv','pa','ph'],()=>{if($('pv').dataset.ok)proj()});bind(['jpk','jd','jm','jft'],()=>jump());setEv(0);$('pv').dataset.ok=1;
 $('jref').textContent=LREF.dsi;document.querySelectorAll('.rdsi').forEach(x=>x.textContent=LREF.dsi);document.querySelectorAll('.rmur').forEach(x=>x.textContent=LREF.mur);
-return()=>{outs();btn();if(!on())return;elbow();squat();proj();jump()}};
+LAB.x={chart,txt,stage,shoot,com,nice};return()=>{outs();btn();if(!on())return;elbow();squat();proj();jump()}};
