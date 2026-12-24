@@ -10,7 +10,7 @@ const stat=(v,u,l)=>`<div><div class="num">${v}<span style="font-size:.45em"> ${
 // Teks statis berulang
 // Menu situs: [halaman pertama, nama, name, halaman-halamannya]
 const NM=Object.fromEntries(NAV.map(x=>[x[0],[x[1],x[2]]]));Object.assign(NM,{gerak:['Bidang, sumbu, sendi','Planes, axes, joints'],mekanika:['Laboratorium','Lab'],otot:['Kontraksi otot','Muscle contraction'],energi:['Sistem energi','Energy systems'],jenis:['Jenis dan dosis latihan','Training types and dose'],adaptasi:['Adaptasi','Adaptation'],kuis:['Kuis','Quiz'],kartu:['Kartu istilah','Flashcards'],kasus:['Studi kasus','Case studies'],kuliah:['Rencana dan praktikum','Course plan and practicals']});
-const GR=[['Atlas 3D','3D atlas',['atlas']],['Biomekanika','Biomechanics',['mekanika','gerak']],['Fisiologi','Physiology',['otot','energi','jantung','hormon','panas']],['Latihan','Training',['jenis','adaptasi']],['Asesmen','Assessment',['tes','rom','interp','nilai']],['Live tracking','Live tracking',['kamera']],['Belajar','Study',['kartu','kuis','kasus']],['Perkuliahan','Teaching',['kuliah','bukti','rujukan']]];
+const GR=[['Atlas 3D','3D atlas',['atlas']],['Biomekanika','Biomechanics',['mekanika','gerak']],['Fisiologi','Physiology',['otot','energi','jantung','hormon','panas']],['Latihan','Training',['jenis','adaptasi']],['Asesmen','Assessment',['tes','rom','interp','rapor','nilai']],['Live tracking','Live tracking',['kamera']],['Belajar','Study',['kartu','kuis','kasus']],['Perkuliahan','Teaching',['kuliah','bukti','rujukan']]];
 const pl=k=>`<a href="#${k}" class="in">${B(NM[k])}</a>`;NM.atlas=['Atlas 3D','3D atlas'];
 $('nav').innerHTML=GR.map((g,i)=>`<div class="ng"><a href="#${g[2][0]}" data-g="${i}" class="in">${b(g[0],g[1])}</a>${g[2].length>1?`<div class="dd">${g[2].map(pl).join('')}</div>`:''}</div>`).join('');
 $('mnu').innerHTML=`<section><a href="#beranda" class="in">${b('Beranda','Home')}</a>${pl('atlas')}</section>`+GR.slice(1).map(g=>`<section><p class="gt in" style="display:block">${b(g[0],g[1])}</p>${g[2].map(pl).join('')}</section>`).join('')+`<div class="row"><div class="lang" role="group" aria-label="Bahasa / Language"><button data-lang="id">ID</button><button data-lang="en">EN</button><button data-lang="both">ID + EN</button></div><button class="lcb in" data-lec>${b('Mode kuliah','Lecture mode')}</button></div>`;
@@ -145,14 +145,14 @@ const rm=()=>{const w=val('rmw'),r=val('rmr');if(!(w>0&&r>=1&&r<=20)){$('rmo').i
 // Bahasa
 const labA=LAB({$,b,N,R,stat}),labB=LAB2({$,b,N,R,stat}),labs=()=>{labA();labB()};
 const asm=ASSES({$,b,B,N,R,stat,load,save,goto3:k=>{if(game)stop();mode='j';jt=Object.keys(JOINTS).find(j=>JOINTS[j][4].includes(k));mvId=k;exId=null;tab='mv';ph=0;opts();drawM();ctl();to('atlas')}});
-const kam=KAMERA({$,b,B,N,R,stat});window.KAMT=kam._t;
-const lang=l=>{R.dataset.l=l;R.lang=l==='en'?'en':'id';save('bahasa',l);document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lang===l));opts();drawM();sarc();en();labs();fick();hr();sw();card();typeCard();rm();homeP();asm.lang();kam.lang()};
+const kam=KAMERA({$,b,B,N,R,stat,romSet:asm.romSet}),rap=RAPOR({$,b,B,N,R,asm});window.RAPT=rap;window.KAMT=kam._t;
+const lang=l=>{R.dataset.l=l;R.lang=l==='en'?'en':'id';save('bahasa',l);document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lang===l));opts();drawM();sarc();en();labs();fick();hr();sw();card();typeCard();rm();homeP();asm.lang();kam.lang();rap.draw()};
 $('lg').onclick=$('mnu').onclick=e=>{const l=e.target.dataset.lang;if(l){lang(l);side()}else if(e.target.closest('[data-lec]')){menu(false);lec(true)}else if(e.target.closest('a'))menu(false)};
 const menu=on=>{$('mnu').hidden=!on;$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?(R.dataset.l==='en'?'Close':'Tutup'):'Menu';R.classList.toggle('menu',on)};
 $('mb').onclick=()=>menu($('mnu').hidden);matchMedia('(min-width:1251px)').onchange=()=>menu(false);
 $('nav').onclick=e=>{if(e.target.closest('a')){$('nav').classList.add('shut');document.activeElement.blur()}};$('nav').onmouseleave=$('nav').onfocusin=()=>$('nav').classList.remove('shut');
 refill();newQ('all');
-const rz=new ResizeObserver(()=>{sarc();en();labs();asm.size();paint();size()});rz.observe($('sarc').parentElement);
+const rz=new ResizeObserver(()=>{sarc();en();labs();asm.size();if(page==='rapor')rap.draw();paint();size()});rz.observe($('sarc').parentElement);
 rz.observe($('figs'));rz.observe($('hstage'));queueMicrotask(load3);
 // Rute: satu halaman per bagian, alamat memakai #nama
 const pages=['beranda',...GR.flatMap(g=>g[2])];
@@ -169,7 +169,7 @@ const homeP=()=>{$('hpick').innerHTML=['sprint','squat','swim','pullup','bike'].
 $('hpick').onclick=e=>{const k=e.target.closest('button')?.dataset.h;if(k){hx=k;ph=0;homeP();paint()}};
 const view=()=>{let id=location.hash.slice(1);if(!pages.includes(id))id='beranda';if(game&&id!=='atlas')stop();if(id!=='kamera')kam.leave();page=id;const i=pages.indexOf(id),full=id==='beranda'||id==='atlas';document.querySelectorAll('.band').forEach(x=>x.classList.toggle('cur',x.id===id));$('shell').classList.toggle('full',full);document.querySelectorAll('#nav a,#mnu a').forEach(x=>{const on=x.dataset.g?GR[x.dataset.g][2].includes(id):x.hash==='#'+id;on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});menu(false);$('ft').hidden=id==='atlas';
  side();const P=pages[i-1],X=pages[i+1];$('pager').innerHTML=full?'':(P&&P!=='atlas'?`<a href="#${P}"><small class="in">${b('Sebelumnya','Previous')}</small><span class="in">${B(NM[P])}</span></a>`:'')+(X?`<a href="#${X}" class="nx"><small class="in">${b('Berikutnya','Next')}</small><span class="in">${B(NM[X])}</span></a>`:'');
- $('lt').innerHTML=(id==='beranda'?b('Beranda','Home'):id==='atlas'?b('Atlas 3D','3D atlas'):B(NM[id]))+` <span class="sm">${i+1} / ${pages.length}</span>`;$('lt').className='in';scrollTo(0,0);sarc();en();labs();asm.size();kam.size();size();if(A3)Atlas3D.redraw();paint()};
+ $('lt').innerHTML=(id==='beranda'?b('Beranda','Home'):id==='atlas'?b('Atlas 3D','3D atlas'):B(NM[id]))+` <span class="sm">${i+1} / ${pages.length}</span>`;$('lt').className='in';scrollTo(0,0);sarc();en();labs();asm.size();kam.size();rap.draw();size();if(A3)Atlas3D.redraw();paint()};
 const to=id=>{if(location.hash==='#'+id)view();else location.hash=id};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mnu').hidden){menu(false);$('mb').focus()}});addEventListener('hashchange',view);lang(load('bahasa','id'));view();
 // Mode kuliah: menu disembunyikan, huruf membesar, panah kiri dan kanan untuk berpindah
