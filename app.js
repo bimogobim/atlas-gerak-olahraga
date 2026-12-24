@@ -152,7 +152,7 @@ const menu=on=>{$('mnu').hidden=!on;$('mb').setAttribute('aria-expanded',on);$('
 $('mb').onclick=()=>menu($('mnu').hidden);matchMedia('(min-width:1251px)').onchange=()=>menu(false);
 $('nav').onclick=e=>{if(e.target.closest('a')){$('nav').classList.add('shut');document.activeElement.blur()}};$('nav').onmouseleave=$('nav').onfocusin=()=>$('nav').classList.remove('shut');
 refill();newQ('all');
-const rz=new ResizeObserver(()=>{sarc();en();labs();asm.size();if(page==='rapor')rap.draw();paint();size()});rz.observe($('sarc').parentElement);
+const rz=new ResizeObserver(()=>{sarc();en();labs();asm.size();if(page==='rapor')rap.size();paint();size()});rz.observe($('sarc').parentElement);
 rz.observe($('figs'));rz.observe($('hstage'));queueMicrotask(load3);
 // Rute: satu halaman per bagian, alamat memakai #nama
 const pages=['beranda',...GR.flatMap(g=>g[2])];
