@@ -33,7 +33,7 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 | `train.js` | Jenis latihan, dosis, latihan tambahan |
 | `biomech.js` | Model biomekanika interaktif |
 | `asses.js` | Asesmen: tes fisik, reliabilitas, profil atlet, ujian praktik |
-| `kamera.js` | Pengukur sudut sendi dari kamera, video, atau foto |
+| `kamera.js` | Live tracking: pengukur sudut sendi dari kamera, video, atau foto |
 | `pose/` | MediaPipe Pose 0.5.1675469404 (Google, Apache 2.0) |
 | `lecture.js` | Capaian pembelajaran, diskusi, praktikum |
 | `atlas3d.js` | Penampil atlas 3D |

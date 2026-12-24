@@ -10,7 +10,7 @@ const stat=(v,u,l)=>`<div><div class="num">${v}<span style="font-size:.45em"> ${
 // Teks statis berulang
 // Menu situs: [halaman pertama, nama, name, halaman-halamannya]
 const NM=Object.fromEntries(NAV.map(x=>[x[0],[x[1],x[2]]]));Object.assign(NM,{gerak:['Bidang, sumbu, sendi','Planes, axes, joints'],mekanika:['Laboratorium','Lab'],otot:['Kontraksi otot','Muscle contraction'],energi:['Sistem energi','Energy systems'],jenis:['Jenis dan dosis latihan','Training types and dose'],adaptasi:['Adaptasi','Adaptation'],kuis:['Kuis','Quiz'],kartu:['Kartu istilah','Flashcards'],kasus:['Studi kasus','Case studies'],kuliah:['Rencana dan praktikum','Course plan and practicals']});
-const GR=[['Atlas 3D','3D atlas',['atlas']],['Biomekanika','Biomechanics',['mekanika','gerak']],['Fisiologi','Physiology',['otot','energi','jantung','hormon','panas']],['Latihan','Training',['jenis','adaptasi']],['Asesmen','Assessment',['tes','rom','kamera','interp','nilai']],['Belajar','Study',['kartu','kuis','kasus']],['Perkuliahan','Teaching',['kuliah','bukti','rujukan']]];
+const GR=[['Atlas 3D','3D atlas',['atlas']],['Biomekanika','Biomechanics',['mekanika','gerak']],['Fisiologi','Physiology',['otot','energi','jantung','hormon','panas']],['Latihan','Training',['jenis','adaptasi']],['Asesmen','Assessment',['tes','rom','interp','nilai']],['Live tracking','Live tracking',['kamera']],['Belajar','Study',['kartu','kuis','kasus']],['Perkuliahan','Teaching',['kuliah','bukti','rujukan']]];
 const pl=k=>`<a href="#${k}" class="in">${B(NM[k])}</a>`;NM.atlas=['Atlas 3D','3D atlas'];
 $('nav').innerHTML=GR.map((g,i)=>`<div class="ng"><a href="#${g[2][0]}" data-g="${i}" class="in">${b(g[0],g[1])}</a>${g[2].length>1?`<div class="dd">${g[2].map(pl).join('')}</div>`:''}</div>`).join('');
 $('mnu').innerHTML=`<section><a href="#beranda" class="in">${b('Beranda','Home')}</a>${pl('atlas')}</section>`+GR.slice(1).map(g=>`<section><p class="gt in" style="display:block">${b(g[0],g[1])}</p>${g[2].map(pl).join('')}</section>`).join('')+`<div class="row"><div class="lang" role="group" aria-label="Bahasa / Language"><button data-lang="id">ID</button><button data-lang="en">EN</button><button data-lang="both">ID + EN</button></div><button class="lcb in" data-lec>${b('Mode kuliah','Lecture mode')}</button></div>`;
@@ -20,7 +20,7 @@ for(const k of order)$(k).innerHTML=`<caption class="in"><b>${b(`Tabel ${++nt}.`
 document.querySelectorAll('svg[id]').forEach(x=>{const c=CAPT[x.id];if(!c||T[x.id])return;const at=x.parentElement.classList.contains('scroll')?x.parentElement:x;at.insertAdjacentHTML('afterend',`<p class="cap in"><b>${b(`Gambar ${++nf+1}.`,`Figure ${nf+1}.`)}</b> ${B(c)}</p>`)});
 document.querySelectorAll('.qn').forEach((x,i)=>x.textContent=`(${i+1})`);
 document.querySelectorAll('section.band').forEach((x,i)=>{if(x.id==='beranda'||x.id==='atlas')return;const m=META[x.id];if(!m)return;x.querySelector('h2').insertAdjacentHTML('afterend',`<div class="lo"><b class="in">${b('Capaian pembelajaran','Learning outcome')}</b><div>${B(m[0])}</div></div>`);x.insertAdjacentHTML('beforeend',`<div class="dq"><h3>${b('Pertanyaan diskusi','Discussion questions')}</h3><ol>${m[1].map(y=>`<li>${B(y)}</li>`).join('')}</ol></div>`)});
-$('further').textContent=FURTHER;
+$('cset').before(document.querySelector('#kamera .lo'));$('further').textContent=FURTHER;
 $('levers').innerHTML=LEV.map(x=>`<li>${B(x)}</li>`).join('');$('steps').innerHTML=STEPS.map(x=>`<li>${B(x)}</li>`).join('');
 $('dose').innerHTML=DOSE.map(x=>`<div><div class="num">${x[0]}</div>${b(x[1],x[2])}</div>`).join('');
 $('cases').innerHTML=CASES.map(c=>`<article><h3>${B(c[0])}</h3><div class="bi">${B(c[1])}</div><details><summary class="in">${b('Buka pembahasan','Open discussion')}</summary><div class="bi">${B(c[2])}</div></details></article>`).join('');
@@ -149,7 +149,7 @@ const kam=KAMERA({$,b,B,N,R,stat});window.KAMT=kam._t;
 const lang=l=>{R.dataset.l=l;R.lang=l==='en'?'en':'id';save('bahasa',l);document.querySelectorAll('[data-lang]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lang===l));opts();drawM();sarc();en();labs();fick();hr();sw();card();typeCard();rm();homeP();asm.lang();kam.lang()};
 $('lg').onclick=$('mnu').onclick=e=>{const l=e.target.dataset.lang;if(l){lang(l);side()}else if(e.target.closest('[data-lec]')){menu(false);lec(true)}else if(e.target.closest('a'))menu(false)};
 const menu=on=>{$('mnu').hidden=!on;$('mb').setAttribute('aria-expanded',on);$('mb').textContent=on?(R.dataset.l==='en'?'Close':'Tutup'):'Menu';R.classList.toggle('menu',on)};
-$('mb').onclick=()=>menu($('mnu').hidden);matchMedia('(min-width:1121px)').onchange=()=>menu(false);
+$('mb').onclick=()=>menu($('mnu').hidden);matchMedia('(min-width:1251px)').onchange=()=>menu(false);
 $('nav').onclick=e=>{if(e.target.closest('a')){$('nav').classList.add('shut');document.activeElement.blur()}};$('nav').onmouseleave=$('nav').onfocusin=()=>$('nav').classList.remove('shut');
 refill();newQ('all');
 const rz=new ResizeObserver(()=>{sarc();en();labs();asm.size();paint();size()});rz.observe($('sarc').parentElement);
