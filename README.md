@@ -2,7 +2,7 @@
 
 **ILMU DI BALIK SETIAP GERAK** / *THE SCIENCE BEHIND EVERY MOVE*
 
-**Atlas anatomi, biomekanika, dan fisiologi olahraga**
+Pelajari tubuh, pahami gerak, tingkatkan performa / *Learn the body, understand movement, improve performance*
 
 Modul kuliah interaktif dwibahasa (Indonesia dan Inggris) tentang anatomi, biomekanika, dan fisiologi olahraga.
 
