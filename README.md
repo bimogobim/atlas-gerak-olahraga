@@ -1,5 +1,7 @@
 # PEAKS+ Kinesis
 
+**ILMU DI BALIK SETIAP GERAK** / *THE SCIENCE BEHIND EVERY MOVE*
+
 **Atlas anatomi, biomekanika, dan fisiologi olahraga**
 
 Modul kuliah interaktif dwibahasa (Indonesia dan Inggris) tentang anatomi, biomekanika, dan fisiologi olahraga.
