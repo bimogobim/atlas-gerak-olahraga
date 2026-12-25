@@ -34,6 +34,7 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 | `biomech.js` | Model biomekanika interaktif |
 | `asses.js` | Asesmen: tes fisik, reliabilitas, profil atlet, ujian praktik |
 | `rekor.js` | Rekor dunia, adu cepat, profil atlet hebat |
+| `situs.js` | Rencana kuliah, pencarian, sitasi yang dapat diklik, jalur belajar |
 | `buku.js` | Periodisasi, beban, pembinaan jangka panjang, notasi pertandingan, pustaka |
 | `rapor.js` | Rapor atlet: jaring laba-laba dan ekspor Excel |
 | `protokol.js`, `tes/` | Protokol tes bergambar; gambar dirender dari model atlas (CC BY-SA 2.1 JP) |
